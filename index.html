@@ -12,6 +12,9 @@
             --tech-green: #3affaf;
             --glass-bg: rgba(0, 40, 80, 0.4);
             --border-blue: rgba(0, 136, 255, 0.5);
+            
+            /* 新增: Discord 品牌色 */
+            --discord-blue: #5865F2;
         }
 
         * { box-sizing: border-box; }
@@ -150,6 +153,154 @@
             .clock-grid { grid-template-columns: 1fr; }
             #utc-realtime { font-size: 1.5rem; }
         }
+
+        /* =========================================
+           新增 CSS: 懸浮按鈕與彈出視窗
+           ========================================= */
+        
+        /* 按鈕容器 */
+        .fab-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        /* 懸浮按鈕基礎樣式 (大概1塊錢大小) */
+        .fab-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            transition: all 0.3s ease;
+            text-decoration: none; /* 針對 <a> 標籤 */
+        }
+
+        .fab-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.7);
+        }
+
+        /* 問號按鈕樣式 */
+        #info-btn {
+            background-color: var(--tech-bg);
+            border: 2px solid var(--tech-cyan);
+            color: var(--tech-cyan);
+            font-size: 1.2rem;
+            font-weight: bold;
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 5px var(--tech-cyan);
+        }
+        
+        #info-btn:hover {
+            background-color: var(--tech-cyan);
+            color: var(--bg-deep);
+        }
+
+        /* Discord 按鈕樣式 */
+        #discord-btn {
+            background-color: var(--discord-blue);
+            color: white;
+            padding: 8px; /* 讓 SVG 縮小一點 */
+        }
+
+        /* 彈出視窗遮罩 (遮罩全螢幕) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* 說明視窗主體 */
+        .modal-content {
+            background: rgba(10, 25, 50, 0.95);
+            border: 2px solid var(--tech-blue);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0, 136, 255, 0.3);
+            overflow-y: auto;
+            max-height: 80vh;
+        }
+
+        /* 關閉按鈕 (×) */
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: #888;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .close-modal:hover {
+            color: var(--tech-green);
+        }
+
+        /* 視窗內文字樣式 */
+        .modal-title {
+            color: var(--tech-green);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .modal-body {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        .modal-body h4 {
+            color: var(--tech-cyan);
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        .formula {
+            background: rgba(0,0,0,0.3);
+            padding: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #fff;
+            margin: 10px 0;
+            border-left: 2px solid var(--tech-blue);
+        }
+        
+        .highlight {
+            color: var(--tech-green);
+        }
+
     </style>
 </head>
 <body>
@@ -285,6 +436,75 @@
     initCards();
     setInterval(update, 200);
     update();
+</script>
+
+<div class="fab-container">
+    <button class="fab-btn" id="info-btn" title="系統說明">?</button>
+    
+    <a href="https://discord.gg/MdxE95Hsn" target="_blank" class="fab-btn" id="discord-btn" title="加入 Discord 伺服器">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 96.36" fill="currentColor">
+            <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.71,32.65-1.87,56.6.38,80.1a105.77,105.77,0,0,0,32.11,16.26,77.7,77.7,0,0,0,6.89-11.24,68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.24,105.4,105.4,0,0,0,32.11-16.26C129.7,50.95,125.13,27.05,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5.12-12.67,11.41-12.67S54,46,53.86,53,48.74,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5.12-12.67,11.44-12.67S96.28,46,96.12,53,91,65.69,84.69,65.69Z"/>
+        </svg>
+    </a>
+</div>
+
+<div class="modal-overlay" id="modal-overlay">
+    <div class="modal-content">
+        <button class="close-modal" id="close-modal">×</button>
+        <div class="modal-title">「67鐘」系統核心原理</div>
+        <div class="modal-body">
+            <p>歡迎使用 <span class="highlight">67-CLOCK SYSTEM</span>。本系統是一個基於自定義時間單位的虛擬時鐘，其核心目的在於重新定義一日的時間流逝感，同時保持與現實世界的秒級同步。</p>
+            
+            <h4>1. 時間單位定義</h4>
+            <ul>
+                <li>現實世界的一天 = <span class="highlight">24 小時</span></li>
+                <li>「67鐘」的一天 = <span class="highlight">67 FR-Hours</span></li>
+                <li>1 FR-Hour = <span class="highlight">67 FR-Minutes</span></li>
+                <li>1 FR-Minute = <span class="highlight">67 FR-Seconds</span></li>
+            </ul>
+
+            <h4>2. 進位制差異</h4>
+            <p>不同於現實世界的 24-60-60 進位制，「67鐘」完全採用特殊的 <span class="highlight">67 進位制</span>。這意味著在任何一個 FR 單位欄位中（H、M、S），數字最大只會跳到 66，之後便會進位。</p>
+
+            <h4>3. 現實與虛擬之換算算式</h4>
+            <p>兩者時間的流逝速率是不同的。為了讓兩者在「一天」的終點同步，我們需要計算換算率。</p>
+            
+            <div class="formula">
+                Reality Day = 24 * 60 * 60 = <span class="highlight">86,400</span> seconds<br>
+                67-Clock Day = 67 * 67 * 67 = <span class="highlight">300,763</span> FR-seconds
+            </div>
+
+            <p>時間流逝速率換算比 (Ratio)：</p>
+            <div class="formula">
+                Ratio = 300,763 / 86,400 ≈ <span class="highlight">3.481053</span>
+            </div>
+
+            <p>也就是說，現實生活中的每一秒，在「67鐘」上會流逝約 <span class="highlight">3.48</span> FR-Seconds。因此，你會感覺到 67 鐘的數字跳動速度明顯快於現實時間。</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const infoBtn = document.getElementById('info-btn');
+    const modalOverlay = document.getElementById('modal-overlay');
+    const closeModal = document.getElementById('close-modal');
+
+    // 打開視窗
+    infoBtn.addEventListener('click', () => {
+        modalOverlay.classList.add('active');
+    });
+
+    // 關閉視窗 (按 ×)
+    closeModal.addEventListener('click', () => {
+        modalOverlay.classList.remove('active');
+    });
+
+    // 關閉視窗 (按遮罩空白處)
+    modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) {
+            modalOverlay.classList.remove('active');
+        }
+    });
 </script>
 
 </body>
